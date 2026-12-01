@@ -5,6 +5,8 @@ const CALLS = 20;
 
 // Streamable HTTP lets a server answer with plain JSON or a one-event SSE
 // stream, so accept both shapes.
+// `any` because this is a throwaway test helper: the body is untyped JSON-RPC
+// and the assertions below check every field we rely on.
 async function readJsonRpc(response: Response): Promise<any> {
   const body = await response.text();
   if (response.headers.get("content-type")?.includes("text/event-stream")) {
