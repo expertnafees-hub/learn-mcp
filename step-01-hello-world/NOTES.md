@@ -35,7 +35,7 @@ Choose the **Streamable HTTP** transport, enter `http://localhost:8787/mcp`, con
 npm test
 ```
 
-This runs Vitest inside the Workers runtime, using the same `wrangler.jsonc` as `npm run dev`.
+This runs Vitest inside the Workers runtime, using the same `wrangler.jsonc` as `npm run dev`. The tests use @cloudflare/vitest-plugin, because the older @cloudflare/vitest-pool-workers package was renamed and deprecated.
 
 ```bash
 npm run typecheck
@@ -50,7 +50,7 @@ npx wrangler login   # once, opens a browser to log in to your Cloudflare accoun
 npm run deploy
 ```
 
-Wrangler prints the public URL of the Worker `learn-mcp-step-01`. Add `/mcp` to the end to get the URL you give to clients, and paste it at the top of this file.
+Wrangler prints the public URL of the Worker `learn-mcp-step-01`. Add `/mcp` to the end to get the URL you give to clients (it is at the top of this file).
 
 Then add it as a custom connector in claude.ai or Claude Desktop, and as a custom MCP server in ChatGPT. Ask the model to greet someone, and save screenshots as `claude.png` and `chatgpt.png` in this folder.
 
